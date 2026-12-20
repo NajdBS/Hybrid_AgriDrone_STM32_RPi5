@@ -1,6 +1,32 @@
+# Force C detection for STM32 header files
+*.h linguist-language=C
 
-Drivers/* linguist-vendored
-Middlewares/* linguist-vendored
-*.h linguist-documentation
-
+# Keep Raspberry Pi 5 Python and web dashboard detectable
 *.py linguist-detectable=true
+RaspberryPI5_CompanionComputer/templates/*.html linguist-detectable=true
+
+# Exclude STM32Cube HAL/CMSIS drivers, middlewares and Keil RTE (root and nested)
+Drivers/** linguist-vendored
+**/Drivers/** linguist-vendored
+Middlewares/** linguist-vendored
+**/Middlewares/** linguist-vendored
+RTE/** linguist-vendored
+**/RTE/** linguist-vendored
+
+# Exclude STM32CubeIDE & Keil build artifacts, startup assembly and linker scripts
+Debug/** linguist-generated
+**/Debug/** linguist-generated
+Release/** linguist-generated
+**/Release/** linguist-generated
+Objects/** linguist-generated
+**/Objects/** linguist-generated
+Listings/** linguist-generated
+**/Listings/** linguist-generated
+*.htm linguist-generated
+*.base@* linguist-generated
+*.d linguist-generated
+*.mk linguist-generated
+makefile linguist-generated
+*.ld linguist-generated
+startup_*.s linguist-generated
+*.ioc linguist-generated
